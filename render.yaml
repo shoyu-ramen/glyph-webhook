@@ -1,0 +1,18 @@
+# One-click deploy to Render (free tier). Click "Deploy to Render", connect this
+# repo, and enter the secret env vars when prompted — they never live in the repo.
+services:
+  - type: web
+    name: glyph-webhook
+    runtime: node
+    plan: free
+    startCommand: node gumroad-webhook.js
+    healthCheckPath: /health
+    envVars:
+      - key: GLYPH_LICENSE_PRIVATE_KEY   # your 32-byte Ed25519 seed (base64) — SECRET
+        sync: false
+      - key: GLYPH_WEBHOOK_SECRET        # random string; also goes in the Gumroad Ping URL
+        sync: false
+      - key: RESEND_API_KEY              # optional — email delivery via resend.com
+        sync: false
+      - key: GLYPH_FROM_EMAIL
+        value: "Glyph <keys@example.com>"

@@ -1,0 +1,12 @@
+{
+  "name": "glyph-license-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gumroad → signed Glyph license key fulfillment webhook (zero deps)",
+  "main": "gumroad-webhook.js",
+  "scripts": {
+    "start": "node gumroad-webhook.js",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=18" }
+}
